@@ -1574,22 +1574,29 @@ html.proportion-v2 body #app #kpk-survival .sv-atmosphere-note{margin:0 0 9px!im
 @keyframes sv-sector-preview-in{from{opacity:.35;transform:scale(1.025)}to{opacity:1;transform:scale(1)}}
 </style>
 <style id="zona-mods-style">
-#tab-mods .mods-panel{overflow:hidden;padding:0!important}
-#tab-mods .mods-header{display:flex;align-items:center;gap:.65rem;padding:.8rem 1rem;background:linear-gradient(105deg,#353125,#171b17);border-bottom:1px solid #706044;color:#e0ca93}
-#tab-mods .mods-header span{font-size:1.4rem;line-height:1}
-#tab-mods h2{margin:0;font:700 1.1rem 'Zona Head',monospace;letter-spacing:.08em;text-transform:uppercase}
-#mods-catalog{padding:1rem;background:repeating-linear-gradient(0deg,#ffffff03 0 1px,transparent 1px 5px),#141815}
-#mods-catalog .mods-empty{margin:0;padding:1rem;border:1px dashed #645c47;color:#d2cbbb;font: .95rem/1.5 'Zona Text',sans-serif}
-</style>
-<style>
-#mods-catalog h3{margin:0;color:#e0ca93;font-size:1.2rem}
-#mods-catalog p{color:#d2cbbb;font-size:.9rem;line-height:1.45}
-.kit-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.kit-items figure{margin:0;border:1px solid #645c47;background:#181b17}
-.kit-items img{width:100%;aspect-ratio:1;display:block}
-.kit-items figcaption{padding:7px;color:#ece3cb;font-weight:700}
-.kit-items small{display:block;color:#beaf8f;margin-top:3px}
-#mods-catalog #kit-toggle{min-height:44px!important}#kit-status{display:inline-block;margin:6px;color:#d2cbbb}
+#tab-mods .mods-panel{padding:0!important;overflow:hidden;background:#121710;color:#dfdccd}
+#tab-mods .mods-heading{padding:10px 12px;border-bottom:1px solid #675c41;background:linear-gradient(105deg,#38392a,#191f18)}
+#mods-title{margin:0;color:#e5d3a2;font:700 1rem 'Zona Head',monospace;letter-spacing:.1em;text-transform:uppercase}
+#mods-catalog .mod-entry{margin:0;padding:0;border:0;border-bottom:1px solid #414537;background:#191e17}
+#mods-catalog .mod-entry:last-child{border-bottom:0}
+#mods-catalog summary{display:grid;grid-template-columns:28px minmax(0,1fr) auto 8px;align-items:center;gap:7px;padding:8px;min-height:48px;box-sizing:border-box;cursor:pointer;list-style:none;touch-action:manipulation}
+#mods-catalog summary::-webkit-details-marker{display:none}
+#mods-catalog summary::after{content:"";width:6px;height:6px;border:solid #b3a37c;border-width:0 1px 1px 0;transform:rotate(45deg)}
+#mods-catalog details[open]>summary::after{transform:rotate(225deg)}
+#mods-catalog details[open]>summary{background:#282e22}
+#mods-catalog summary:focus-visible{outline:2px solid #d8bd7d;outline-offset:-2px}
+.mod-mark{display:grid;place-items:center;height:28px;color:#c9b782;border:1px solid #555744;background:#22281f;font:18px monospace}
+.mark-medic{color:#9cba89}.mark-echo{color:#d3a76a}
+.mod-caption{display:grid;gap:2px;min-width:0}.mod-caption strong{color:#ede7d2;font:700 .93rem/1.2 'Zona Head',sans-serif}.mod-caption small{color:#b5b6a3;font:.73rem/1.25 'Zona Text',sans-serif}
+.mod-state{color:#afa990;font:10px/1.2 monospace}.mod-state[data-on="true"]{color:#aed28c}
+.mod-body{padding:0 10px 10px;border-top:1px dashed #414537;background:#171b16}
+.mod-body p{margin:8px 0;color:#d0cdbd;font:.86rem/1.4 'Zona Text',sans-serif}
+#mods-catalog .mod-body button{min-height:44px!important;width:100%}
+.kit-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,132px),1fr));gap:5px}
+.kit-items figure{display:flex;align-items:center;gap:5px;margin:0;padding:3px;background:#20251d;border:1px solid #424735}
+.kit-items img{width:40px;height:40px;object-fit:contain}.kit-items figcaption{min-width:0;color:#e2dcc8;font:700 .76rem/1.15 'Zona Text',sans-serif}.kit-items small{display:block;color:#b8ad91;font-size:.68rem;margin-top:3px}
+#echo-log{border-left:2px solid #b49a5a;padding-left:.7em}
+#sv-echo-step{display:block;color:#d4bb7a;font:600 clamp(9px,2.5vw,12px)/1.2 monospace;white-space:normal}#sv-echo-step[hidden]{display:none}
 </style></head>
 <body><div id="zona-startup-screen" role="status" aria-live="polite"><div class="startup-weather" aria-hidden="true"><div class="startup-rain"></div><div class="startup-fog"></div><div class="startup-lamp"></div></div><div class="startup-content"><div class="startup-eyebrow">КПК СТАЛКЕРА / ТЕРРИТОРИЯ ОТЧУЖДЕНИЯ</div><strong class="startup-title">ZONA Z</strong><div class="startup-caption">У ЗОНЫ ЕСТЬ СВОИ ПРАВИЛА</div><div class="startup-panel"><div class="startup-line"><span>ЗАГРУЗКА КПК</span><span id="zona-startup-percent">0%</span></div><div id="zona-startup-progress" class="startup-track" role="progressbar" aria-label="Подготовка к запуску" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="zona-startup-fill" class="startup-fill"></div></div><p id="zona-startup-message">Устанавливаем связь с КПК…</p><div class="startup-tip" aria-live="off"><strong>СОВЕТ СТАЛКЕРУ</strong><span id="zona-startup-tip">Сюжетное снаряжение нельзя продать или разобрать.</span></div></div><p class="startup-note">Подготовка занимает около 20 секунд.<br>Дождитесь завершения связи перед выходом в Зону.</p><p class="startup-version"><span class="startup-version-tag" aria-label="Версия игры 12.7"><span class="startup-version-label">ВЕРСИЯ</span><span>12.7</span></span></p></div></div>
 <div class="scanlines"></div>
@@ -1698,15 +1705,28 @@ html.proportion-v2 body #app #kpk-survival .sv-atmosphere-note{margin:0 0 9px!im
 
   <main id="tab-mods" class="content" aria-labelledby="mods-title">
     <section class="card mods-panel">
-      <header class="mods-header"><span aria-hidden="true">⚙</span><h2 id="mods-title">Моды</h2></header>
-      <div id="mods-catalog">
-        <h3>Полевой арсенал</h3>
-        <p>В каждом новом ящике Survival есть шанс 5% найти один из четырёх предметов сверх обычной добычи. Доставьте находку в убежище, чтобы экипировать её.</p>
-        <div class="kit-items"></div>
-        <p>При удалении мода снаряжение снимается. Найденные вещи и их прочность сохраняются до повторной установки.</p>
-        <button type="button" class="btn btn-gold" id="kit-toggle" disabled>Установить мод</button>
-        <span id="kit-status" role="status"></span>
-      </div>
+      <div class="mods-heading"><h2 id="mods-title">Моды</h2></div>
+      <div id="mods-catalog"><details class="mod-entry" name="zona-mod-details">
+          <summary><span class="mod-mark mark-kit" aria-hidden="true">▤</span>
+            <span class="mod-caption"><strong>Полевой арсенал</strong><small>Снаряжение · 5% в ящиках</small></span>
+            <span class="mod-state" id="kit-status" role="status">Отключён</span>
+          </summary>
+          <div class="mod-body"><p>В каждом новом ящике Survival есть шанс 5% найти один из четырёх предметов сверх обычной добычи. Доставьте находку в убежище, чтобы экипировать её.</p><div class="kit-items"></div><p>При удалении мода снаряжение снимается. Найденные вещи и их прочность сохраняются до повторной установки.</p><button type="button" class="btn btn-gold" id="kit-toggle" disabled>Установить мод</button></div>
+        </details>
+        <details class="mod-entry" name="zona-mod-details">
+          <summary><span class="mod-mark mark-medic" aria-hidden="true">✚</span>
+            <span class="mod-caption"><strong>Полевая перевязка</strong><small>Помощь выживших · до +20 HP</small></span>
+            <span class="mod-state" id="medic-status" role="status">Отключён</span>
+          </summary>
+          <div class="mod-body"><p>При первой встрече с выжившим в Survival нажмите «Говорить». Выживший перевяжет раны и восстановит до 20 HP. Аптечка не расходуется.</p><button type="button" class="btn btn-gold" id="medic-toggle" disabled>Установить мод</button></div>
+        </details>
+        <details class="mod-entry" name="zona-mod-details">
+          <summary><span class="mod-mark mark-echo" aria-hidden="true">◎</span>
+            <span class="mod-caption"><strong>Эхо Зоны</strong><small>Экспедиция · 3 сектора</small></span>
+            <span class="mod-state" id="echo-status" role="status">Отключён</span>
+          </summary>
+          <div class="mod-body"><p>Глобальная кампания Survival. Вскройте ящик с маяком, получите ключ у выжившего и найдите архив в другом ящике. Каждый этап проходит в новом секторе на ваш выбор.</p><p>После маяка обыск ящика даёт до 1 дополнительной единицы радиации, после ключа — до 2. Радиационная защита брони ослабляет эффект.</p><p>Выход в убежище закрепляет этапы. При гибели теряются только полевые записи текущей вылазки. Доставка полного архива приносит 750 ₽ и открывает следующую экспедицию.</p><p id="echo-log" hidden></p><button type="button" class="btn btn-gold" id="echo-toggle" disabled>Установить мод</button></div>
+        </details></div>
     </section>
   </main>
 
@@ -1868,6 +1888,48 @@ const DB = {
     {id:"a15",title:"Крипто-магнат",desc:"Собрать 50.00 Gramcoin в Зоне",check:s => (s.gramcoin||0) >= 50.0,reward:{rubles:30000,exp:6000,gram:5.00}}
   ],
   traderCatalog: ["item_bread", "item_crackers", "item_water", "item_canned_fish", "item_sausage", "item_canteen", "item_energy", "item_vodka", "item_tourist_food", "item_tea", "med_bandage", "med_kit", "med_antirad", "med_military", "med_psy_pill", "knife_rusty", "knife_machete", "knife_diver", "pistol_pm", "pistol_tt", "pistol_nagan", "pistol_fort", "pistol_beretta", "pistol_walther", "pistol_colt", "sub_kedr", "sub_mp5", "sub_bizon", "shotgun_bm16", "shotgun_ij43", "shotgun_toz", "shotgun_chaser", "shotgun_winchester", "rifle_aksu", "rifle_mosin", "rifle_ak74", "rifle_abakan", "rifle_l85", "sniper_svd", "armor_jacket", "armor_storm", "armor_cloak", "armor_tactical_jacket", "armor_windbreaker", "armor_leather_vest", "armor_bandit_coat", "armor_stalker", "armor_cs1", "armor_rad_suit", "armor_berill", "armor_freedom_wind", "armor_duty_ps5", "armor_cs3", "armor_merc_suit", "art_pebble", "art_thorn", "art_slime", "art_droplet", "art_sparkler", "art_chitin", "art_amber", "art_sponge", "art_medusa", "pistol_deagle", "sub_vector", "shotgun_protecta", "shotgun_usas", "rifle_g36", "rifle_sig550", "rifle_groza", "rifle_val", "rifle_vintorez", "sniper_svu", "rifle_fn2000", "gun_pkm", "gun_rpk16", "sniper_barrett", "sniper_vykhlop", "gun_rg6", "gun_gauss", "gun_rpg", "knife_noosphere", "gun_railgun", "gun_monolith_wrath", "gun_singularity", "gun_plasma_cutter", "armor_ecologist", "armor_seva", "armor_freedom_guardian", "armor_skat", "armor_bulat", "armor_monolith_suit", "armor_exo", "armor_exo_duty", "armor_exo_freedom", "armor_exo_merc", "armor_exo_mono", "armor_exo_cs", "armor_exo_bandit", "armor_titan_exo", "armor_zone_keeper", "armor_nano_phantom", "armor_apocalypse", "armor_orion", "armor_dark_stalker", "art_fireball", "art_crystal", "art_gravi", "art_goldfish", "art_moonlight", "art_compass", "art_heart", "art_singularity_core", "art_kolobok", "art_battery", "art_soul", "med_sci", "med_nanobots", "med_serum", "med_psi_stim", "item_space_food", "shop_carbine_ranger", "shop_shotgun_breach", "shop_rifle_watch", "shop_armor_courier", "shop_armor_bastion", "shop_armor_ecologist", "shop_art_compass", "shop_art_ember", "shop_art_dew", "shop_med_trauma", "shop_med_radclean", "shop_med_stim", "shop_food_ration", "shop_food_flask", "shop_food_tonic"]
+};
+
+const zoneEcho = {
+  enabled(s) { return s.echoCampaign?.installed === true; },
+  requirements: ['cache','person','cache'],
+  trace(s,r) { return r?.echoTrace || s.echoCampaign?.secured || []; },
+  record(s,r,kind) {
+    if (!this.enabled(s)) return '';
+    const trace=this.trace(s,r);
+    if (this.requirements[trace.length]!==kind || trace.includes(r.locId)) return '';
+    r.echoTrace=[...trace,r.locId];
+    return [' Найдена частота маяка.',' Получен ключ дешифровки.',' Архив собран. Вернитесь в убежище.'][trace.length];
+  },
+  objective(s,r) {
+    const trace=this.trace(s,r),step=trace.length;
+    if (step===3) return '3/3 · Доставьте архив в убежище';
+    if (r && trace.includes(r.locId)) return step+'/3 · Перейдите в другой сектор';
+    return ['0/3 · Найдите маяк в ящике','1/3 · Поговорите с выжившим','2/3 · Найдите архив в ящике'][step];
+  },
+  fallout(s,r,resistance) {
+    if (!this.enabled(s)) return 0;
+    const step=this.trace(s,r).length;
+    return Math.ceil(Math.min(step,2)*(1-resistance/100));
+  },
+  extract(s,r) {
+    if (!this.enabled(s)) {
+      if (r.echoTrace && s.echoCampaign) s.echoCampaign.secured=r.echoTrace;
+      return '';
+    }
+    const trace=this.trace(s,r);
+    if (!r.echoTrace && trace.length!==3) return '';
+    delete r.echoTrace;
+    const campaign=s.echoCampaign;
+    if (trace.length<3) {
+      campaign.secured=trace;
+      return ' · Эхо: закреплено '+trace.length+'/3';
+    }
+    campaign.secured=[];
+    campaign.completed=(campaign.completed||0)+1;
+    s.rubles+=750;
+    return ' · Архив доставлен: +750 ₽';
+  }
 };
 
 const fieldKit = {
@@ -3557,6 +3619,7 @@ class Game{
   }
 
   switchTab(tabId){
+    if(tabId==='mods')this.refreshEchoMenu?.();
     document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
     document.querySelectorAll('.content').forEach(c=>c.classList.remove('active'));
     const t=document.getElementById(`tab-${tabId}`);
@@ -12495,7 +12558,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const panel=document.createElement('details');panel.id='kpk-survival';panel.className='kpk-panel';
 panel.innerHTML='<summary class="zone-hero"><img src="zona-assets/asset-25.webp" alt="" decoding="async"><div class="hero-copy"><div class="eyebrow">КПК СТАЛКЕРА / ЖИВАЯ ЗОНА</div><h1>SURVIVAL <span class="sv-version-badge" aria-label="Бета-версия"><i aria-hidden="true"></i>BETA<small>ТЕСТОВАЯ ВЕРСИЯ</small></span></h1><p>Исследуйте заброшенные территории, сражайтесь с обитателями Зоны и выносите найденный хабар.</p><div class="hero-meta"><span>28 СЕКТОРОВ · ОБЩАЯ КАРТА · ПОЛЕВАЯ ВЫЛАЗКА</span><span class="kpk-toggle"><span class="when-closed">ОТКРЫТЬ</span><span class="when-open">СВЕРНУТЬ</span><span class="kpk-chevron" aria-hidden="true">⌄</span></span></div></div></summary><div class="sv-body"><section class="sv-world-entry" aria-labelledby="sv-entry-title"><div class="sv-world-entry-head"><span>ПОЛЕВАЯ ВЫЛАЗКА</span><b>28 СЕКТОРОВ</b></div><h2 id="sv-entry-title">Общая Зона</h2><p class="sv-world-entry-lead">Один мир для исследования. Между районами можно идти пешком.</p><div class="sv-world-entry-position"><small id="sv-entry-position-label">НАЧАЛО ПУТИ</small><strong id="sv-entry-sector">Кордон: Деревня Новичков</strong><p id="sv-entry-context">Первая вылазка начинается у лагеря новичков.</p></div><dl class="sv-world-entry-stats"><div><dt id="sv-entry-energy-label">ВХОД</dt><dd id="sv-entry-energy">5 энергии</dd></div><div><dt>ПОЛЕВОЙ РЮКЗАК</dt><dd id="sv-entry-bag">Пусто</dd></div></dl><button type="button" class="btn btn-gold" id="sv-start">ВОЙТИ В ЗОНУ</button><p id="sv-run-info" class="sv-world-entry-status" role="status"></p><div class="sv-world-entry-help"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2V5Zm6-2v16m6-14v16"/></svg><p><strong>Маршрут на карте</strong><span>Коснитесь миникарты в игре, чтобы увидеть районы и поставить точку назначения.</span></p></div><p class="sv-world-entry-note">Добыча хранится в полевом рюкзаке до эвакуации. При гибели она теряется.</p><select id="sv-location" hidden disabled tabindex="-1" aria-hidden="true"><option value="loc_kordon_village">Кордон: Деревня Новичков</option></select></section></div>';
 document.getElementById('tab-locations').append(panel);
-const overlay=document.createElement('section');overlay.id='sv-screen';overlay.hidden=true;overlay.setAttribute('aria-label','Survival');overlay.innerHTML='<header><div class="sv-head-copy"><small><span class="sv-signal" aria-hidden="true">▂▄▆</span> ПОЛЕВОЙ КПК <span class="sv-head-version">16.62</span></small><strong id="sv-title"></strong></div><button id="sv-sound" type="button" aria-label="Выключить звук" aria-pressed="true">ЗВУК</button><button id="sv-pause" class="btn btn-dark" aria-label="Пауза и КПК"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><span>КПК</span></button></header><div class="sv-vitals" id="sv-vitals"></div><div class="sv-view"><canvas id="sv-canvas" aria-label="Трёхмерная карта локации"></canvas><canvas id="sv-3d-fx" aria-hidden="true" hidden></canvas><canvas id="sv-minimap-3d" aria-label="Миникарта" hidden></canvas><div id="sv-route-readout" class="sv-route-readout" aria-label="Расстояние до выхода"></div><div class="sv-hud-panel sv-hud-left"><div class="sv-brand">ZONA Z · 16.62 <b id="sv-level">LVL 1</b></div><div class="sv-stat"><span>ЖИЗНЬ</span><b class="sv-bar"><i id="sv-bar-hp"></i></b><em id="sv-text-hp"></em></div><div class="sv-stat"><span>СТАМ</span><b class="sv-bar"><i id="sv-bar-energy"></i></b><em id="sv-text-energy"></em></div><div class="sv-stat"><span>ГОЛОД</span><b class="sv-bar"><i id="sv-bar-hunger"></i></b><em id="sv-text-hunger"></em></div><div class="sv-stat"><span>ЖАЖДА</span><b class="sv-bar"><i id="sv-bar-thirst"></i></b><em id="sv-text-thirst"></em></div><div class="sv-stat"><span title="Радиация">РАД.</span><b class="sv-bar"><i id="sv-bar-radiation"></i></b><em id="sv-text-radiation"></em></div><div class="sv-money"><span id="sv-money">0 ₽</span><span id="sv-bag">Рюкзак 0</span></div></div><div class="sv-hud-panel sv-hud-right"><div class="sv-weapon-box"><small>ОРУЖИЕ</small><strong id="sv-weapon-name">Нож</strong><div id="sv-weapon-ammo">ГОТОВ К БОЮ</div></div><div class="sv-objective-box"><small id="sv-zone-state">ЗОНА ИССЛЕДОВАНИЯ</small><strong id="sv-objective-name">Выход к убежищу</strong><div id="sv-objective-dist">0 м</div></div></div><div id="sv-3d-prompt" hidden></div><div id="sv-message" role="status"></div><div class="sv-controls"><div id="sv-stick" aria-label="Джойстик движения"><span></span></div><div class="sv-actions"><button id="sv-action" aria-label="Действие"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 12h22v15H5zM4 8h24v5H4zM14 13v6h4v-6M9 8V5h14v3"/></svg><span id="sv-action-label">Обыск</span></button><button id="sv-attack" aria-label="Атака"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="9"/><path d="M16 2v9m0 10v9M2 16h9m10 0h9"/><circle cx="16" cy="16" r="2"/></svg><span>Атака</span></button></div></div><div class="sv-legend">Зелёный — выход · Золотой — ящики · Голубой — выжившие · Алая подсветка — враги</div></div>';
+const overlay=document.createElement('section');overlay.id='sv-screen';overlay.hidden=true;overlay.setAttribute('aria-label','Survival');overlay.innerHTML='<header><div class="sv-head-copy"><small><span class="sv-signal" aria-hidden="true">▂▄▆</span> ПОЛЕВОЙ КПК <span class="sv-head-version">16.62</span></small><strong id="sv-title"></strong><span id="sv-echo-step" hidden></span></div><button id="sv-sound" type="button" aria-label="Выключить звук" aria-pressed="true">ЗВУК</button><button id="sv-pause" class="btn btn-dark" aria-label="Пауза и КПК"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><span>КПК</span></button></header><div class="sv-vitals" id="sv-vitals"></div><div class="sv-view"><canvas id="sv-canvas" aria-label="Трёхмерная карта локации"></canvas><canvas id="sv-3d-fx" aria-hidden="true" hidden></canvas><canvas id="sv-minimap-3d" aria-label="Миникарта" hidden></canvas><div id="sv-route-readout" class="sv-route-readout" aria-label="Расстояние до выхода"></div><div class="sv-hud-panel sv-hud-left"><div class="sv-brand">ZONA Z · 16.62 <b id="sv-level">LVL 1</b></div><div class="sv-stat"><span>ЖИЗНЬ</span><b class="sv-bar"><i id="sv-bar-hp"></i></b><em id="sv-text-hp"></em></div><div class="sv-stat"><span>СТАМ</span><b class="sv-bar"><i id="sv-bar-energy"></i></b><em id="sv-text-energy"></em></div><div class="sv-stat"><span>ГОЛОД</span><b class="sv-bar"><i id="sv-bar-hunger"></i></b><em id="sv-text-hunger"></em></div><div class="sv-stat"><span>ЖАЖДА</span><b class="sv-bar"><i id="sv-bar-thirst"></i></b><em id="sv-text-thirst"></em></div><div class="sv-stat"><span title="Радиация">РАД.</span><b class="sv-bar"><i id="sv-bar-radiation"></i></b><em id="sv-text-radiation"></em></div><div class="sv-money"><span id="sv-money">0 ₽</span><span id="sv-bag">Рюкзак 0</span></div></div><div class="sv-hud-panel sv-hud-right"><div class="sv-weapon-box"><small>ОРУЖИЕ</small><strong id="sv-weapon-name">Нож</strong><div id="sv-weapon-ammo">ГОТОВ К БОЮ</div></div><div class="sv-objective-box"><small id="sv-zone-state">ЗОНА ИССЛЕДОВАНИЯ</small><strong id="sv-objective-name">Выход к убежищу</strong><div id="sv-objective-dist">0 м</div></div></div><div id="sv-3d-prompt" hidden></div><div id="sv-message" role="status"></div><div class="sv-controls"><div id="sv-stick" aria-label="Джойстик движения"><span></span></div><div class="sv-actions"><button id="sv-action" aria-label="Действие"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 12h22v15H5zM4 8h24v5H4zM14 13v6h4v-6M9 8V5h14v3"/></svg><span id="sv-action-label">Обыск</span></button><button id="sv-attack" aria-label="Атака"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="9"/><path d="M16 2v9m0 10v9M2 16h9m10 0h9"/><circle cx="16" cy="16" r="2"/></svg><span>Атака</span></button></div></div><div class="sv-legend">Зелёный — выход · Золотой — ящики · Голубой — выжившие · Алая подсветка — враги</div></div>';
 document.body.append(overlay);
 // Follow the actually visible Telegram viewport, including sheet resizing.
 function syncSurvivalViewport(){
@@ -13777,7 +13840,7 @@ function pause(){
  if(!visible&&!suspended&&!renderer3d)return;
  stopScene();suspended=false;releaseRenderer();save();schedulePDARefresh();
 }
-function exitRun(){const r=run();if(entryTask||!visible||!map||!r)return false;if(r.room!==null||distance(r,map.exit)>85){note('Вернитесь к зелёной отметке выхода.');return false}fieldKit.extractSealed(g.state,r);let arts=0;for(const[id,count]of Object.entries(r.bag))if(DB.items[id]&&count>0){g.addItem(id,count);if(DB.items[id].type==='artifact')arts+=count;}if(g.state.tracker)g.state.tracker.artsFound=(g.state.tracker.artsFound||0)+arts;for(const c of g.state.activeContracts||[])if(c.type==='arts'&&!c.completed)c.current=(c.current||0)+arts;g.state.rubles+=r.rubles;if((r.gram||0)>0)g.awardGram?.(Number(r.gram.toFixed(2)));const count=Object.values(r.bag).reduce((a,b)=>a+b,0);const gram=(r.gram||0)>0?' · '+Number(r.gram.toFixed(2))+' GRAM':'';state().run=null;pause();g.renderTrophyCabinet?.();g.updateBadges?.();g.toast('Вы вернулись: '+count+' предметов, '+r.rubles+' ₽'+gram,'gold');return true}
+function exitRun(){const r=run();if(entryTask||!visible||!map||!r)return false;if(r.room!==null||distance(r,map.exit)>85){note('Вернитесь к зелёной отметке выхода.');return false}fieldKit.extractSealed(g.state,r);let arts=0;for(const[id,count]of Object.entries(r.bag))if(DB.items[id]&&count>0){g.addItem(id,count);if(DB.items[id].type==='artifact')arts+=count;}if(g.state.tracker)g.state.tracker.artsFound=(g.state.tracker.artsFound||0)+arts;for(const c of g.state.activeContracts||[])if(c.type==='arts'&&!c.completed)c.current=(c.current||0)+arts;g.state.rubles+=r.rubles;if((r.gram||0)>0)g.awardGram?.(Number(r.gram.toFixed(2)));const count=Object.values(r.bag).reduce((a,b)=>a+b,0);const gram=(r.gram||0)>0?' · '+Number(r.gram.toFixed(2))+' GRAM':'';const echoReward=zoneEcho.extract(g.state,r);state().run=null;pause();g.renderTrophyCabinet?.();g.updateBadges?.();g.toast('Вы вернулись: '+count+' предметов, '+r.rubles+' ₽'+gram+echoReward,'gold');return true}
 function fail(){const r=run();if(!r)return;state().run=null;g.state.hp=1;pause();g.toast('Сталкер доставил вас в убежище. Полевая добыча потеряна.','red')}
 const interactionCandidate={kind:'',id:null,x:0,y:0},interactionScan={distance:78,found:false};
 function considerInteraction(o,kind,id,r,w){
@@ -13847,7 +13910,7 @@ function rollSurvivalLoot(token){
  const chance=Math.max(0,Math.min(1,(zone?.gramcoinChance||zone?.gramChance||.01)+(((Number(g.state.stats?.per)||10)-10)*.001)));
  const gram=rng()<chance?Number((.20+rng()*2.80).toFixed(2)):0;
  const armorRad=Math.min(100,Number(g.getGearItem?.(g.state.equipment?.armor)?.radResist)||0);
- const rad=Math.floor(rng()*4*(1-armorRad/100));
+ const rad=Math.floor(rng()*4*(1-armorRad/100))+(token.startsWith('cache:')?zoneEcho.fallout(g.state,r,armorRad):0);
  return {item,dust,gram,rad};
 }
 function survivalStoreLoot(itemId){if(!itemId)return null;const it=DB.items[itemId];if(!it)return null;const bag=run().bag;bag[itemId]=(bag[itemId]||0)+1;return it}
@@ -13860,7 +13923,9 @@ function applyLootRoll(token){
  if(reward.rad>0)g.state.radiation=Math.min(100,(g.state.radiation||0)+reward.rad);
  return {name:(got?.name||'Хабар')+(extra?' · '+extra.name:''),dust:reward.dust,gram:reward.gram,rad:reward.rad};
 }
-function action(){if(entryTask||!visible||!run())return;const r=run(),t=target();if(!t){note('Подойдите к ящику, выжившему или двери.');return}if(t.kind==='exit')return exitRun();if(t.kind==='door'){r.room=t.id;const entry=map.rooms[r.room].spawn||{x:380,y:510};r.x=entry.x;r.y=entry.y;clearSpawn(r,world());note('Внутри здания. Выход — через дверь внизу.')}else if(t.kind==='outside'){const door=map.buildings[r.room].door;r.room=null;r.x=door.x;r.y=door.y+14;clearSpawn(r,world());note('Вы вышли на улицу.')}else if(t.kind==='person'){r.talked.push(t.id);const lines=['Держись стен. Они укроют от мутантов. Ящики ищи внутри зданий.','Я отметил дорогу обратно. Сначала забери припасы, потом возвращайся к выходу.','За помощь держи немного припасов. Не задерживайся в Зоне.'];note('Выживший: «'+lines[seedOf(t.id)%lines.length]+'» +30 ₽ в полевой рюкзак.');r.rubles+=30}else{r.opened.push(t.id);const reward=applyLootRoll('cache:'+String(r.room)+':'+t.id);note('Ящик: '+reward.name+(reward.dust?' · Радиационная пыль':'')+(reward.gram?' · +'+reward.gram.toFixed(2)+' GRAM':'')+'.')}save();hud()}
+function action(){if(entryTask||!visible||!run())return;const r=run(),t=target();if(!t){note('Подойдите к ящику, выжившему или двери.');return}if(t.kind==='exit')return exitRun();if(t.kind==='door'){r.room=t.id;const entry=map.rooms[r.room].spawn||{x:380,y:510};r.x=entry.x;r.y=entry.y;clearSpawn(r,world());note('Внутри здания. Выход — через дверь внизу.')}else if(t.kind==='outside'){const door=map.buildings[r.room].door;r.room=null;r.x=door.x;r.y=door.y+14;clearSpawn(r,world());note('Вы вышли на улицу.')}else if(t.kind==='person'){r.talked.push(t.id);const lines=['Держись стен. Они укроют от мутантов. Ящики ищи внутри зданий.','Я отметил дорогу обратно. Сначала забери припасы, потом возвращайся к выходу.','За помощь держи немного припасов. Не задерживайся в Зоне.'];const healed=g.state.fieldMedicInstalled===true?Math.max(0,Math.min(20,g.state.maxHp-g.state.hp)):0;
+ if(healed)g.state.hp+=healed;
+ note('Выживший: «'+lines[seedOf(t.id)%lines.length]+'» +30 ₽ в полевой рюкзак.'+(healed?' Перевязка: +'+Number(healed.toFixed(2))+' HP.':'')+zoneEcho.record(g.state,r,'person'));r.rubles+=30}else{r.opened.push(t.id);const reward=applyLootRoll('cache:'+String(r.room)+':'+t.id);note('Ящик: '+reward.name+(reward.dust?' · Радиационная пыль':'')+(reward.gram?' · +'+reward.gram.toFixed(2)+' GRAM':'')+'.'+zoneEcho.record(g.state,r,'cache'))}save();hud()}
 // Survival threat tuning: tougher bodies, harder hits, faster reactions. Scales a little with sector level.
 const SV_POWER=Object.freeze({hp:1.6,dmg:1.35,speed:1.2,sense:1.35});
 function svScale(){const lv=Math.max(1,Number(loc()?.minLevel)||1);return{hp:SV_POWER.hp+Math.min(.7,lv*.012),dmg:SV_POWER.dmg+Math.min(.35,lv*.006)}}
@@ -14071,7 +14136,10 @@ function stepAnomalies(dt){
 function step(dt){if(entryTask||!visible||!run())return;const r=run(),w=world();r.worldTime=(r.worldTime||0)+dt;shot=Math.max(0,shot-dt);if(hitLine){hitLine.t-=dt;if(hitLine.t<=0)hitLine=null}let dx=stick.x,dy=stick.y;const mag=Math.hypot(dx,dy);if(mag>1){dx/=mag;dy/=mag}const v=mode3d&&renderer3d?renderer3d.movement(dx,dy):[dx,dy];updateWorldStream();if(move(r,v[0]*155*dt,v[1]*155*dt)||!visible)return;stepPeople(dt,w);if(!stepEnemies(dt,w))return;
 
 if(!stepAnomalies(dt))return;saveTimer+=dt;hudTimer+=dt;if(saveTimer>=5){saveTimer=0;save()}if(hudTimer>.2){hudTimer=0;hud()}}
-function hud(){if(entryTask)return;const r=run();if(!r)return;const bagCount=Object.values(r.bag).reduce((a,b)=>a+b,0),weather=SCENE_WEATHER[map?.theme?.weather]||'ЗОНА',phase=((r.worldTime||0)+(((r.world?.visualSeed??r.seed)%94)*1.6))/520*Math.PI*2,night=Math.max(.18,Math.min(.94,(window.ZonaSurvival3D.worldSceneAtmosphere(map,r).nightBias??.34)+(.5-.5*Math.cos(phase))*.21)),tod=night>.68?'НОЧЬ':night>.43?'СУМЕРКИ':'ДЕНЬ';$('sv-title').textContent=loc().name+(r.room!==null?' / '+(world().zones?.find(z=>r.x>=z.x&&r.x<=z.x+z.w&&r.y>=z.y&&r.y<=z.y+z.h)?.name||world().name||('Здание '+(r.room+1))):'');$('sv-vitals').textContent='HP '+Math.ceil(g.state.hp)+' / '+Math.ceil(g.state.maxHp)+' · Рюкзак '+bagCount+' · '+r.rubles+' ₽ · '+weather+' · '+tod+(phoneEco()?' · ECO':'')+(renderer3d&&!renderer3d.webgl?' · МОБИЛЬНЫЙ РЕЖИМ':' · 3D СВЕРХУ');const t=target(),verb=t?({crate:'Обыскать',person:'Говорить',door:'Войти',outside:'Выйти',exit:'В убежище'}[t.kind]):'Действие';$('sv-action-label').textContent=verb;$('sv-action').setAttribute('aria-label',verb);const prompt=$('sv-3d-prompt');if(window.ZonaSurvivalInterface){window.ZonaSurvivalInterface.syncAction(t?.kind,mode3d)}else{prompt.hidden=!(mode3d&&t);if(!prompt.hidden)prompt.textContent=verb;}$('sv-level').textContent='LVL '+Math.max(1,Math.floor(g.state.level||1));meter('sv-bar-hp',g.state.hp,g.state.maxHp,Math.ceil(g.state.hp)+'/'+Math.ceil(g.state.maxHp));meter('sv-bar-energy',g.state.energy,g.state.maxEnergy||100,Math.ceil(g.state.energy));meter('sv-bar-hunger',g.state.hunger,100,Math.ceil(g.state.hunger));meter('sv-bar-thirst',g.state.thirst,100,Math.ceil(g.state.thirst));meter('sv-bar-radiation',Math.max(0,g.state.radiation||0),100,Math.ceil(g.state.radiation||0)+'%');$('sv-money').textContent=(r.rubles||0)+' ₽';$('sv-bag').textContent='Рюкзак '+bagCount;const weapon=equippedWeapon();$('sv-weapon-name').textContent=weapon?.name||'Нож';const hudPower=g.getAttackPower(),hudDamage=Math.max(2,(hudPower[0]+hudPower[1])/2);$('sv-weapon-ammo').textContent='Урон '+Number(hudDamage.toFixed(1));const exitDist=Math.round(distance(r,world().exit)),worldNav=worldNavigation(r);const routeReadout=$('sv-route-readout');if(routeReadout){routeReadout.textContent=worldNav?worldNavigationLabel(worldNav,r.room!==null):(r.room===null?'Выход':'Наружу')+' · '+exitDist+' м';routeReadout.title=worldNav?'Маршрут: '+worldNav.destination.name:r.room===null?'Расстояние до выхода в убежище':'Расстояние до выхода из здания';}const zoneState=$('sv-zone-state');const objName=$('sv-objective-name');const objDist=$('sv-objective-dist');if(t){zoneState.textContent=t.kind==='exit'?'ТОЧКА ВЫХОДА':t.kind==='door'?'ВХОД В ЗДАНИЕ':t.kind==='person'?'КОНТАКТ':t.kind==='crate'?'ЛУТ К РУКАМ':'ОБЪЕКТ';objName.textContent=verb;objDist.textContent=Math.round(distance(r,t))+' м'}else{zoneState.textContent=SAFE_LOCS.has(loc()?.id)?'ОТНОСИТЕЛЬНО БЕЗОПАСНО':'ЗОНА ИССЛЕДОВАНИЯ';objName.textContent='Выход к убежищу';objDist.textContent=exitDist+' м'}window.ZonaSurvivalHUD?.update()}
+function hud(){if(entryTask)return;const r=run();if(!r)return;
+ const echoStep=$('sv-echo-step');echoStep.hidden=!zoneEcho.enabled(g.state);
+ if(!echoStep.hidden)echoStep.textContent=zoneEcho.objective(g.state,r);
+ const bagCount=Object.values(r.bag).reduce((a,b)=>a+b,0),weather=SCENE_WEATHER[map?.theme?.weather]||'ЗОНА',phase=((r.worldTime||0)+(((r.world?.visualSeed??r.seed)%94)*1.6))/520*Math.PI*2,night=Math.max(.18,Math.min(.94,(window.ZonaSurvival3D.worldSceneAtmosphere(map,r).nightBias??.34)+(.5-.5*Math.cos(phase))*.21)),tod=night>.68?'НОЧЬ':night>.43?'СУМЕРКИ':'ДЕНЬ';$('sv-title').textContent=loc().name+(r.room!==null?' / '+(world().zones?.find(z=>r.x>=z.x&&r.x<=z.x+z.w&&r.y>=z.y&&r.y<=z.y+z.h)?.name||world().name||('Здание '+(r.room+1))):'');$('sv-vitals').textContent='HP '+Math.ceil(g.state.hp)+' / '+Math.ceil(g.state.maxHp)+' · Рюкзак '+bagCount+' · '+r.rubles+' ₽ · '+weather+' · '+tod+(phoneEco()?' · ECO':'')+(renderer3d&&!renderer3d.webgl?' · МОБИЛЬНЫЙ РЕЖИМ':' · 3D СВЕРХУ');const t=target(),verb=t?({crate:'Обыскать',person:'Говорить',door:'Войти',outside:'Выйти',exit:'В убежище'}[t.kind]):'Действие';$('sv-action-label').textContent=verb;$('sv-action').setAttribute('aria-label',verb);const prompt=$('sv-3d-prompt');if(window.ZonaSurvivalInterface){window.ZonaSurvivalInterface.syncAction(t?.kind,mode3d)}else{prompt.hidden=!(mode3d&&t);if(!prompt.hidden)prompt.textContent=verb;}$('sv-level').textContent='LVL '+Math.max(1,Math.floor(g.state.level||1));meter('sv-bar-hp',g.state.hp,g.state.maxHp,Math.ceil(g.state.hp)+'/'+Math.ceil(g.state.maxHp));meter('sv-bar-energy',g.state.energy,g.state.maxEnergy||100,Math.ceil(g.state.energy));meter('sv-bar-hunger',g.state.hunger,100,Math.ceil(g.state.hunger));meter('sv-bar-thirst',g.state.thirst,100,Math.ceil(g.state.thirst));meter('sv-bar-radiation',Math.max(0,g.state.radiation||0),100,Math.ceil(g.state.radiation||0)+'%');$('sv-money').textContent=(r.rubles||0)+' ₽';$('sv-bag').textContent='Рюкзак '+bagCount;const weapon=equippedWeapon();$('sv-weapon-name').textContent=weapon?.name||'Нож';const hudPower=g.getAttackPower(),hudDamage=Math.max(2,(hudPower[0]+hudPower[1])/2);$('sv-weapon-ammo').textContent='Урон '+Number(hudDamage.toFixed(1));const exitDist=Math.round(distance(r,world().exit)),worldNav=worldNavigation(r);const routeReadout=$('sv-route-readout');if(routeReadout){routeReadout.textContent=worldNav?worldNavigationLabel(worldNav,r.room!==null):(r.room===null?'Выход':'Наружу')+' · '+exitDist+' м';routeReadout.title=worldNav?'Маршрут: '+worldNav.destination.name:r.room===null?'Расстояние до выхода в убежище':'Расстояние до выхода из здания';}const zoneState=$('sv-zone-state');const objName=$('sv-objective-name');const objDist=$('sv-objective-dist');if(t){zoneState.textContent=t.kind==='exit'?'ТОЧКА ВЫХОДА':t.kind==='door'?'ВХОД В ЗДАНИЕ':t.kind==='person'?'КОНТАКТ':t.kind==='crate'?'ЛУТ К РУКАМ':'ОБЪЕКТ';objName.textContent=verb;objDist.textContent=Math.round(distance(r,t))+' м'}else{zoneState.textContent=SAFE_LOCS.has(loc()?.id)?'ОТНОСИТЕЛЬНО БЕЗОПАСНО':'ЗОНА ИССЛЕДОВАНИЯ';objName.textContent='Выход к убежищу';objDist.textContent=exitDist+' м'}window.ZonaSurvivalHUD?.update()}
 function resize(){
  const b=canvas.parentElement.getBoundingClientRect(),dpr=window.devicePixelRatio||1,budget=phoneEco()?300000:520000;
  const ratio=Math.max(.65,Math.min(dpr,phoneEco()?1.15:1.5,Math.sqrt(budget/Math.max(1,b.width*b.height)))*mobileRender.scale);
@@ -15465,6 +15533,10 @@ window.addEventListener('zona:ready',install);if(window.game?.survival)install()
 </script>
 <script id="field-kit-menu">
 window.addEventListener('zona:ready', () => {
+  function setModStatus(el, installed) {
+    el.textContent = installed ? 'Активен' : 'Отключён';
+    el.setAttribute('data-on', String(installed));
+  }
   const catalog = document.querySelector('.kit-items');
   const button = document.getElementById('kit-toggle');
   const status = document.getElementById('kit-status');
@@ -15476,10 +15548,45 @@ window.addEventListener('zona:ready', () => {
     stats.textContent=it.dmg?'Урон '+it.dmg.join('–'):'Защита '+it.def+(it.maxHp?' · +'+it.maxHp+' HP':' · +'+it.maxEnergy+' энергии');
     title.append(stats); card.append(photo,title); catalog.append(card);
   }
+  const echoButton=document.getElementById('echo-toggle'), echoLog=document.getElementById('echo-log');
+  game.refreshEchoMenu=()=>{
+    const s=game.state,on=zoneEcho.enabled(s);
+    echoButton.disabled=false;
+    echoButton.textContent=on?'Удалить мод':'Установить мод';
+    setModStatus(document.getElementById('echo-status'), on);
+    echoLog.hidden=!on;
+    if(on){
+      const r=s.survival?.run,trace=zoneEcho.trace(s,r);
+      const sectors=trace.map(id=>DB.locations.find(l=>l.id===id)?.name||id);
+      echoLog.textContent=zoneEcho.objective(s,r)+(sectors.length?' · Записи: '+sectors.join(' → '):'')+' · Архивов доставлено: '+(s.echoCampaign.completed||0);
+    }
+  };
+  echoButton.onclick=()=>{
+    const s=game.state;
+    const campaign=s.echoCampaign ||= {secured:[],completed:0};
+    campaign.installed=!zoneEcho.enabled(s);
+    game.saveState();
+    game.refreshEchoMenu();
+  };
+  game.refreshEchoMenu();
+  const medicButton = document.getElementById('medic-toggle');
+  const medicStatus = document.getElementById('medic-status');
+  function refreshMedic() {
+    const installed = game.state.fieldMedicInstalled === true;
+    medicButton.textContent = installed ? 'Удалить мод' : 'Установить мод';
+    setModStatus(medicStatus, installed);
+    medicButton.disabled = false;
+  }
+  medicButton.onclick = () => {
+    game.state.fieldMedicInstalled = game.state.fieldMedicInstalled !== true;
+    game.saveState();
+    refreshMedic();
+  };
+  refreshMedic();
   function refresh() {
     const on = fieldKit.installed(game.state);
     button.textContent = on?'Удалить мод':'Установить мод';
-    status.textContent = on?'Мод установлен':'Мод отключён';
+    setModStatus(status, on);
     button.disabled=false;
   }
   button.onclick = () => {
