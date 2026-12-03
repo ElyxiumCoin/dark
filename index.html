@@ -1707,6 +1707,13 @@ html.proportion-v2 body #app #kpk-survival .sv-atmosphere-note{margin:0 0 9px!im
     <section class="card mods-panel">
       <div class="mods-heading"><h2 id="mods-title">Моды</h2></div>
       <div id="mods-catalog"><details class="mod-entry" name="zona-mod-details">
+          <summary><span class="mod-mark" aria-hidden="true">▦</span>
+            <span class="mod-caption"><strong>Тотальный обыск</strong><small>Мебель, багажники и припасы</small></span>
+            <span class="mod-state" id="search-status" role="status">Отключён</span>
+          </summary>
+          <div class="mod-body"><p>Подойдите к шкафу, стеллажу, брошенной машине или другому хранилищу и нажмите «Обыскать». В транспорте и оборудовании можно найти детали, в машинах скорой помощи — медикаменты. Доставьте добычу из полевого рюкзака в убежище.</p>
+          <p>Каждый объект можно обыскать один раз за вылазку.</p><button type="button" class="btn btn-gold" id="search-toggle" disabled>Установить мод</button></div>
+        </details><details class="mod-entry" name="zona-mod-details">
           <summary><span class="mod-mark mark-kit" aria-hidden="true">▤</span>
             <span class="mod-caption"><strong>Полевой арсенал</strong><small>Снаряжение · 5% в ящиках</small></span>
             <span class="mod-state" id="kit-status" role="status">Отключён</span>
@@ -13847,12 +13854,60 @@ function considerInteraction(o,kind,id,r,w){
  const d=distance(r,o);if(!(d<interactionScan.distance)||!sight(r,o,w,kind==='crate'?'crate:'+id:null))return;
  interactionScan.distance=d;interactionScan.found=true;interactionCandidate.kind=kind;interactionCandidate.id=id;interactionCandidate.x=o.x;interactionCandidate.y=o.y;
 }
+const searchScenes=new WeakMap();
+const searchLabels={locker:'Шкафчик',cabinet:'Шкаф',shelf:'Стеллаж',box:'Ящик',table:'Стол',bed:'Кровать',machine:'Отсек оборудования',wreck:'Багажник',truck:'Кузов грузовика',ambulance:'Медицинский отсек',barrel:'Бочка',cratejunk:'Старый ящик',bag:'Сумка',stockpile:'Запасы',shed:'Сарай',wagon:'Вагон',console:'Пульт'};
+function searchObjects(scene){
+ if(searchScenes.has(scene))return searchScenes.get(scene);
+ const list=[];
+ for(const group of ['props','scraps','dressing','landmarks']){
+  for(const [index,p] of (scene[group]||[]).entries()){
+   if(!searchLabels[p.kind])continue;
+   let rect=p;
+   if(group==='scraps'){
+    if(p.kind==='wreck')rect=window.ZonaSurvival3D.vehicleBounds(p);
+    else {const size=p.s*.8;rect={x:p.x-size/2,y:p.y-size/2,w:size,h:size};}
+   }else if(group==='landmarks'){
+    const parts=window.ZonaSurvival3D.collisionParts(p);
+    rect=parts.reduce((a,b)=>!a||a.w*a.h<b.w*b.h?b:a,null);
+   }
+   if(rect?.w>0&&rect.h>0)list.push({rect,kind:p.kind,key:group+':'+index});
+  }
+ }
+ searchScenes.set(scene,list);return list;
+}
+function searchNearby(r,w){
+ for(const obj of searchObjects(w)){
+  const b=obj.rect;
+  const x=Math.max(b.x,Math.min(r.x,b.x+b.w)),y=Math.max(b.y,Math.min(r.y,b.y+b.h));
+  const d=Math.hypot(r.x-x,r.y-y);
+  if(d>54||d>=interactionScan.distance)continue;
+  const id='search:'+r.locId+':'+r.room+':'+obj.key;
+  if(r.opened.includes(id))continue;
+  // Stop just outside the surface so the container cannot block its own interaction ray.
+  const inset=d?Math.min(4,d)/d:0,point={x:x+(r.x-x)*inset,y:y+(r.y-y)*inset};
+  if(!sight(r,point,w))continue;
+  interactionScan.distance=d;interactionScan.found=true;
+  Object.assign(interactionCandidate,point,{id,kind:'crate',searchKind:obj.kind});
+ }
+}
+function searchContainer(t,r){
+ if(!g.state.fullSearchInstalled||r.opened.includes(t.id))return;
+ const medical=['med_bandage','med_kit','med_antirad'];
+ const parts=['repair_scrap','repair_scrap','cache_key'];
+ const supplies=['item_bread','item_water','med_bandage','repair_scrap'];
+ const pool=t.searchKind==='ambulance'?medical:['machine','wreck','truck','console'].includes(t.searchKind)?parts:supplies;
+ const rng=random(seedOf(r.seed+':'+t.id));
+ const it=survivalStoreLoot(pool[Math.floor(rng()*pool.length)]);
+ if(!it)return;
+ r.opened.push(t.id);note(searchLabels[t.searchKind]+' · Найдено: '+it.name);
+}
 function target(){
- const r=run(),w=world();interactionScan.distance=78;interactionScan.found=false;
+ const r=run(),w=world();interactionCandidate.searchKind=null;interactionScan.distance=78;interactionScan.found=false;
  for(const o of w.crates)if(!r.opened.includes(o.id))considerInteraction(o,'crate',o.id,r,w);
  for(const o of w.people)if(!r.talked.includes(o.id))considerInteraction(npcData(o),'person',o.id,r,w);
  if(r.room===null){for(const b of map.buildings)considerInteraction(b.door,'door',b.id,r,w);considerInteraction(map.exit,'exit',map.exit.id,r,w);}
  else considerInteraction(w.exit,'outside',w.exit.id,r,w);
+ if(g.state.fullSearchInstalled===true)searchNearby(r,w);
  return interactionScan.found?interactionCandidate:null;
 }
 const attackCandidate={e:null,d:null,range:0},attackScan={blocked:false,near:false};
@@ -13923,7 +13978,7 @@ function applyLootRoll(token){
  if(reward.rad>0)g.state.radiation=Math.min(100,(g.state.radiation||0)+reward.rad);
  return {name:(got?.name||'Хабар')+(extra?' · '+extra.name:''),dust:reward.dust,gram:reward.gram,rad:reward.rad};
 }
-function action(){if(entryTask||!visible||!run())return;const r=run(),t=target();if(!t){note('Подойдите к ящику, выжившему или двери.');return}if(t.kind==='exit')return exitRun();if(t.kind==='door'){r.room=t.id;const entry=map.rooms[r.room].spawn||{x:380,y:510};r.x=entry.x;r.y=entry.y;clearSpawn(r,world());note('Внутри здания. Выход — через дверь внизу.')}else if(t.kind==='outside'){const door=map.buildings[r.room].door;r.room=null;r.x=door.x;r.y=door.y+14;clearSpawn(r,world());note('Вы вышли на улицу.')}else if(t.kind==='person'){r.talked.push(t.id);const lines=['Держись стен. Они укроют от мутантов. Ящики ищи внутри зданий.','Я отметил дорогу обратно. Сначала забери припасы, потом возвращайся к выходу.','За помощь держи немного припасов. Не задерживайся в Зоне.'];const healed=g.state.fieldMedicInstalled===true?Math.max(0,Math.min(20,g.state.maxHp-g.state.hp)):0;
+function action(){if(entryTask||!visible||!run())return;const r=run(),t=target();if(!t){note('Подойдите к ящику, выжившему или двери.');return}if(t.searchKind){searchContainer(t,r);save();hud();return}if(t.kind==='exit')return exitRun();if(t.kind==='door'){r.room=t.id;const entry=map.rooms[r.room].spawn||{x:380,y:510};r.x=entry.x;r.y=entry.y;clearSpawn(r,world());note('Внутри здания. Выход — через дверь внизу.')}else if(t.kind==='outside'){const door=map.buildings[r.room].door;r.room=null;r.x=door.x;r.y=door.y+14;clearSpawn(r,world());note('Вы вышли на улицу.')}else if(t.kind==='person'){r.talked.push(t.id);const lines=['Держись стен. Они укроют от мутантов. Ящики ищи внутри зданий.','Я отметил дорогу обратно. Сначала забери припасы, потом возвращайся к выходу.','За помощь держи немного припасов. Не задерживайся в Зоне.'];const healed=g.state.fieldMedicInstalled===true?Math.max(0,Math.min(20,g.state.maxHp-g.state.hp)):0;
  if(healed)g.state.hp+=healed;
  note('Выживший: «'+lines[seedOf(t.id)%lines.length]+'» +30 ₽ в полевой рюкзак.'+(healed?' Перевязка: +'+Number(healed.toFixed(2))+' HP.':'')+zoneEcho.record(g.state,r,'person'));r.rubles+=30}else{r.opened.push(t.id);const reward=applyLootRoll('cache:'+String(r.room)+':'+t.id);note('Ящик: '+reward.name+(reward.dust?' · Радиационная пыль':'')+(reward.gram?' · +'+reward.gram.toFixed(2)+' GRAM':'')+'.'+zoneEcho.record(g.state,r,'cache'))}save();hud()}
 // Survival threat tuning: tougher bodies, harder hits, faster reactions. Scales a little with sector level.
@@ -14139,7 +14194,7 @@ if(!stepAnomalies(dt))return;saveTimer+=dt;hudTimer+=dt;if(saveTimer>=5){saveTim
 function hud(){if(entryTask)return;const r=run();if(!r)return;
  const echoStep=$('sv-echo-step');echoStep.hidden=!zoneEcho.enabled(g.state);
  if(!echoStep.hidden)echoStep.textContent=zoneEcho.objective(g.state,r);
- const bagCount=Object.values(r.bag).reduce((a,b)=>a+b,0),weather=SCENE_WEATHER[map?.theme?.weather]||'ЗОНА',phase=((r.worldTime||0)+(((r.world?.visualSeed??r.seed)%94)*1.6))/520*Math.PI*2,night=Math.max(.18,Math.min(.94,(window.ZonaSurvival3D.worldSceneAtmosphere(map,r).nightBias??.34)+(.5-.5*Math.cos(phase))*.21)),tod=night>.68?'НОЧЬ':night>.43?'СУМЕРКИ':'ДЕНЬ';$('sv-title').textContent=loc().name+(r.room!==null?' / '+(world().zones?.find(z=>r.x>=z.x&&r.x<=z.x+z.w&&r.y>=z.y&&r.y<=z.y+z.h)?.name||world().name||('Здание '+(r.room+1))):'');$('sv-vitals').textContent='HP '+Math.ceil(g.state.hp)+' / '+Math.ceil(g.state.maxHp)+' · Рюкзак '+bagCount+' · '+r.rubles+' ₽ · '+weather+' · '+tod+(phoneEco()?' · ECO':'')+(renderer3d&&!renderer3d.webgl?' · МОБИЛЬНЫЙ РЕЖИМ':' · 3D СВЕРХУ');const t=target(),verb=t?({crate:'Обыскать',person:'Говорить',door:'Войти',outside:'Выйти',exit:'В убежище'}[t.kind]):'Действие';$('sv-action-label').textContent=verb;$('sv-action').setAttribute('aria-label',verb);const prompt=$('sv-3d-prompt');if(window.ZonaSurvivalInterface){window.ZonaSurvivalInterface.syncAction(t?.kind,mode3d)}else{prompt.hidden=!(mode3d&&t);if(!prompt.hidden)prompt.textContent=verb;}$('sv-level').textContent='LVL '+Math.max(1,Math.floor(g.state.level||1));meter('sv-bar-hp',g.state.hp,g.state.maxHp,Math.ceil(g.state.hp)+'/'+Math.ceil(g.state.maxHp));meter('sv-bar-energy',g.state.energy,g.state.maxEnergy||100,Math.ceil(g.state.energy));meter('sv-bar-hunger',g.state.hunger,100,Math.ceil(g.state.hunger));meter('sv-bar-thirst',g.state.thirst,100,Math.ceil(g.state.thirst));meter('sv-bar-radiation',Math.max(0,g.state.radiation||0),100,Math.ceil(g.state.radiation||0)+'%');$('sv-money').textContent=(r.rubles||0)+' ₽';$('sv-bag').textContent='Рюкзак '+bagCount;const weapon=equippedWeapon();$('sv-weapon-name').textContent=weapon?.name||'Нож';const hudPower=g.getAttackPower(),hudDamage=Math.max(2,(hudPower[0]+hudPower[1])/2);$('sv-weapon-ammo').textContent='Урон '+Number(hudDamage.toFixed(1));const exitDist=Math.round(distance(r,world().exit)),worldNav=worldNavigation(r);const routeReadout=$('sv-route-readout');if(routeReadout){routeReadout.textContent=worldNav?worldNavigationLabel(worldNav,r.room!==null):(r.room===null?'Выход':'Наружу')+' · '+exitDist+' м';routeReadout.title=worldNav?'Маршрут: '+worldNav.destination.name:r.room===null?'Расстояние до выхода в убежище':'Расстояние до выхода из здания';}const zoneState=$('sv-zone-state');const objName=$('sv-objective-name');const objDist=$('sv-objective-dist');if(t){zoneState.textContent=t.kind==='exit'?'ТОЧКА ВЫХОДА':t.kind==='door'?'ВХОД В ЗДАНИЕ':t.kind==='person'?'КОНТАКТ':t.kind==='crate'?'ЛУТ К РУКАМ':'ОБЪЕКТ';objName.textContent=verb;objDist.textContent=Math.round(distance(r,t))+' м'}else{zoneState.textContent=SAFE_LOCS.has(loc()?.id)?'ОТНОСИТЕЛЬНО БЕЗОПАСНО':'ЗОНА ИССЛЕДОВАНИЯ';objName.textContent='Выход к убежищу';objDist.textContent=exitDist+' м'}window.ZonaSurvivalHUD?.update()}
+ const bagCount=Object.values(r.bag).reduce((a,b)=>a+b,0),weather=SCENE_WEATHER[map?.theme?.weather]||'ЗОНА',phase=((r.worldTime||0)+(((r.world?.visualSeed??r.seed)%94)*1.6))/520*Math.PI*2,night=Math.max(.18,Math.min(.94,(window.ZonaSurvival3D.worldSceneAtmosphere(map,r).nightBias??.34)+(.5-.5*Math.cos(phase))*.21)),tod=night>.68?'НОЧЬ':night>.43?'СУМЕРКИ':'ДЕНЬ';$('sv-title').textContent=loc().name+(r.room!==null?' / '+(world().zones?.find(z=>r.x>=z.x&&r.x<=z.x+z.w&&r.y>=z.y&&r.y<=z.y+z.h)?.name||world().name||('Здание '+(r.room+1))):'');$('sv-vitals').textContent='HP '+Math.ceil(g.state.hp)+' / '+Math.ceil(g.state.maxHp)+' · Рюкзак '+bagCount+' · '+r.rubles+' ₽ · '+weather+' · '+tod+(phoneEco()?' · ECO':'')+(renderer3d&&!renderer3d.webgl?' · МОБИЛЬНЫЙ РЕЖИМ':' · 3D СВЕРХУ');const t=target(),verb=t?({crate:'Обыскать',person:'Говорить',door:'Войти',outside:'Выйти',exit:'В убежище'}[t.kind]):'Действие';$('sv-action-label').textContent=verb;$('sv-action').setAttribute('aria-label',verb);const prompt=$('sv-3d-prompt');if(window.ZonaSurvivalInterface){window.ZonaSurvivalInterface.syncAction(t?.kind,mode3d)}else{prompt.hidden=!(mode3d&&t);if(!prompt.hidden)prompt.textContent=verb;}$('sv-level').textContent='LVL '+Math.max(1,Math.floor(g.state.level||1));meter('sv-bar-hp',g.state.hp,g.state.maxHp,Math.ceil(g.state.hp)+'/'+Math.ceil(g.state.maxHp));meter('sv-bar-energy',g.state.energy,g.state.maxEnergy||100,Math.ceil(g.state.energy));meter('sv-bar-hunger',g.state.hunger,100,Math.ceil(g.state.hunger));meter('sv-bar-thirst',g.state.thirst,100,Math.ceil(g.state.thirst));meter('sv-bar-radiation',Math.max(0,g.state.radiation||0),100,Math.ceil(g.state.radiation||0)+'%');$('sv-money').textContent=(r.rubles||0)+' ₽';$('sv-bag').textContent='Рюкзак '+bagCount;const weapon=equippedWeapon();$('sv-weapon-name').textContent=weapon?.name||'Нож';const hudPower=g.getAttackPower(),hudDamage=Math.max(2,(hudPower[0]+hudPower[1])/2);$('sv-weapon-ammo').textContent='Урон '+Number(hudDamage.toFixed(1));const exitDist=Math.round(distance(r,world().exit)),worldNav=worldNavigation(r);const routeReadout=$('sv-route-readout');if(routeReadout){routeReadout.textContent=worldNav?worldNavigationLabel(worldNav,r.room!==null):(r.room===null?'Выход':'Наружу')+' · '+exitDist+' м';routeReadout.title=worldNav?'Маршрут: '+worldNav.destination.name:r.room===null?'Расстояние до выхода в убежище':'Расстояние до выхода из здания';}const zoneState=$('sv-zone-state');const objName=$('sv-objective-name');const objDist=$('sv-objective-dist');if(t){zoneState.textContent=t.kind==='exit'?'ТОЧКА ВЫХОДА':t.kind==='door'?'ВХОД В ЗДАНИЕ':t.kind==='person'?'КОНТАКТ':t.kind==='crate'?'ЛУТ К РУКАМ':'ОБЪЕКТ';objName.textContent=t.searchKind?searchLabels[t.searchKind]:verb;objDist.textContent=Math.round(distance(r,t))+' м'}else{zoneState.textContent=SAFE_LOCS.has(loc()?.id)?'ОТНОСИТЕЛЬНО БЕЗОПАСНО':'ЗОНА ИССЛЕДОВАНИЯ';objName.textContent='Выход к убежищу';objDist.textContent=exitDist+' м'}window.ZonaSurvivalHUD?.update()}
 function resize(){
  const b=canvas.parentElement.getBoundingClientRect(),dpr=window.devicePixelRatio||1,budget=phoneEco()?300000:520000;
  const ratio=Math.max(.65,Math.min(dpr,phoneEco()?1.15:1.5,Math.sqrt(budget/Math.max(1,b.width*b.height)))*mobileRender.scale);
@@ -15537,6 +15592,19 @@ window.addEventListener('zona:ready', () => {
     el.textContent = installed ? 'Активен' : 'Отключён';
     el.setAttribute('data-on', String(installed));
   }
+  const searchButton=document.getElementById('search-toggle');
+  function refreshSearch(){
+    const on=game.state.fullSearchInstalled===true;
+    searchButton.disabled=false;
+    searchButton.textContent=on?'Удалить мод':'Установить мод';
+    setModStatus(document.getElementById('search-status'),on);
+  }
+  searchButton.onclick=()=>{
+    game.state.fullSearchInstalled=game.state.fullSearchInstalled!==true;
+    game.saveState();
+    refreshSearch();
+  };
+  refreshSearch();
   const catalog = document.querySelector('.kit-items');
   const button = document.getElementById('kit-toggle');
   const status = document.getElementById('kit-status');
